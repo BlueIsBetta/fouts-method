@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bouncing World — Fouts Method Ladder, Rung 4</title>
+<style>
+  :root{
+    --void:#07090C;
+    --panel:#141820;
+    --panel2:#1A1F28;
+    --slate:#2A3340;
+    --accent:#6D7CFF;
+    --text:#E8ECF4;
+    --muted:#8A94A8;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:var(--void); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .wrap{max-width:720px; margin:0 auto; padding:14px 14px 22px;}
+  header{padding:6px 2px 12px;}
+  h1{font-size:21px; margin:0; letter-spacing:.04em; font-weight:700;}
+  .sub{color:var(--muted); font-size:13px; margin-top:3px;}
+  .stage{background:var(--panel); border:1px solid var(--slate); border-radius:14px;
+    padding:8px; box-shadow:0 10px 30px rgba(0,0,0,.45);}
+  canvas{display:block; width:100%; height:56vh; min-height:300px; background:#0A0D12;
+    border-radius:9px; touch-action:none;}
+  .readouts{display:flex; gap:10px; margin-top:12px;}
+  .readout{flex:1; background:var(--panel); border:1px solid var(--slate); border-radius:12px;
+    padding:10px 12px; text-align:center;}
+  .readout .num{font-size:24px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.1;}
+  .readout .lbl{font-size:11px; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; margin-top:2px;}
+  .controls{background:var(--panel); border:1px solid var(--slate); border-radius:14px;
+    padding:14px; margin-top:12px;}
+  .ctl{margin-bottom:16px;}
+  .ctl:last-child{margin-bottom:0;}
+  .ctl label{display:flex; justify-content:space-between; align-items:baseline;
+    font-size:13px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;}
+  .ctl label .val{color:var(--text); font-size:15px; font-weight:700; letter-spacing:0;
+    text-transform:none; font-variant-numeric:tabular-nums;}
+  input[type=range]{width:100%; height:44px; margin:0; accent-color:var(--accent); cursor:pointer;}
+  .buttons{display:flex; gap:10px; margin-top:4px;}
+  button{flex:1; min-height:56px; border-radius:12px; border:1px solid var(--slate);
+    background:var(--panel2); color:var(--text); font-size:16px; font-weight:600; cursor:pointer;
+    padding:10px 6px;}
+  button:active{transform:translateY(1px);}
+  button.primary{background:var(--accent); border-color:var(--accent); color:#0A0D12;}
+  footer{color:var(--muted); font-size:12px; text-align:center; margin-top:14px; letter-spacing:.05em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>BOUNCING WORLD</h1>
+    <div class="sub">Physics simulation · Fouts Method Ladder — Rung 4</div>
+  </header>
+
+  <div class="stage">
+    <canvas id="stage"></canvas>
+  </div>
+
+  <div class="readouts">
+    <div class="readout"><div class="num" id="countOut">0</div><div class="lbl">Balls</div></div>
+    <div class="readout"><div class="num" id="fpsOut">—</div><div class="lbl">FPS</div></div>
+  </div>
+
+  <div class="controls">
+    <div class="ctl">
+      <label>Gravity <span class="val" id="gravVal">1.00×</span></label>
+      <input type="range" id="grav" min="0" max="2" step="0.05" value="1">
+    </div>
+    <div class="ctl">
+      <label>Bounce <span class="val" id="restVal">0.85</span></label>
+      <input type="range" id="rest" min="0.1" max="0.99" step="0.01" value="0.85">
+    </div>
+    <div class="buttons">
+      <button id="addBtn" class="primary">+ Add Ball</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <footer>Gravity pulls. Walls hold. Nothing leaves the box.</footer>
+</div>
+
+<script>
+"use strict";
+// === PHYSICS CORE START ===
+// Pure physics core: no DOM. createWorld(width, height) -> world with
+// step(dtSeconds), addBall(), and inspectable state.
+function createWorld(width, height) {
+  var BASE_GRAVITY = 900; // px per second^2 at gravity = 1x
+  var world = {
+    width: width,
+    height: height,
+    balls: [],
+    gravity: 1,        // multiplier, 0..2
+    restitution: 0.85, // wall + ball bounce factor, 0.1..0.99
+    paused: false
+  };
+
+  world.addBall = function (x, y, vx, vy, r) {
+    var ball = {
+      x: (x !== undefined) ? x : world.width / 2,
+      y: (y !== undefined) ? y : world.height / 3,
+      vx: (vx !== undefined) ? vx : 0,
+      vy: (vy !== undefined) ? vy : 0,
+      r: (r !== undefined) ? r : 14
+    };
+    world.balls.push(ball);
+    return ball;
+  };
+
+  world.setSize = function (w, h) {
+    world.width = w;
+    world.height = h;
+    for (var i = 0; i < world.balls.length; i++) {
+      var b = world.balls[i];
+      if (b.x < b.r) b.x = b.r;
+      if (b.x > w - b.r) b.x = w - b.r;
+      if (b.y < b.r) b.y = b.r;
+      if (b.y > h - b.r) b.y = h - b.r;
+    }
+  };
+
+  function integrate(dt) {
+    var g = BASE_GRAVITY * world.gravity;
+    var i, b;
+    for (i = 0; i < world.balls.length; i++) {
+      b = world.balls[i];
+      b.vy += g * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+    }
+  }
+
+  function collideWalls() {
+    var e = world.restitution;
+    for (var i = 0; i < world.balls.length; i++) {
+      var b = world.balls[i];
+      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * e; }
+      else if (b.x > world.width - b.r) { b.x = world.width - b.r; b.vx = -Math.abs(b.vx) * e; }
+      if (b.y < b.r) { b.y = b.r; b.vy = Math.abs(b.vy) * e; }
+      else if (b.y > world.height - b.r) { b.y = world.height - b.r; b.vy = -Math.abs(b.vy) * e; }
+    }
+  }
+
+  function collideBalls() {
+    var e = world.restitution;
+    var balls = world.balls;
+    for (var i = 0; i < balls.length; i++) {
+      for (var j = i + 1; j < balls.length; j++) {
+        var a = balls[i], c = balls[j];
+        var dx = c.x - a.x, dy = c.y - a.y;
+        var minDist = a.r + c.r;
+        var d2 = dx * dx + dy * dy;
+        if (d2 >= minDist * minDist || d2 === 0) continue;
+        var d = Math.sqrt(d2);
+        var nx = dx / d, ny = dy / d;
+        // Separate the overlap, half each.
+        var overlap = (minDist - d) / 2;
+        a.x -= nx * overlap; a.y -= ny * overlap;
+        c.x += nx * overlap; c.y += ny * overlap;
+        // Impulse along the line of centers (equal masses).
+        var rvn = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny;
+        if (rvn < 0) {
+          var impulse = -(1 + e) * rvn / 2;
+          a.vx -= impulse * nx; a.vy -= impulse * ny;
+          c.vx += impulse * nx; c.vy += impulse * ny;
+        }
+      }
+    }
+  }
+
+  world.step = function (dt) {
+    if (world.paused) return;
+    if (!(dt > 0)) return;
+    // Substep so fast balls cannot tunnel through walls or each other.
+    var maxStep = 1 / 480;
+    var n = Math.max(1, Math.ceil(dt / maxStep));
+    var h = dt / n;
+    for (var k = 0; k < n; k++) {
+      integrate(h);
+      collideBalls();
+      collideWalls();
+    }
+  };
+
+  return world;
+}
+// === PHYSICS CORE END ===
+
+// ---------- Page wiring (DOM) ----------
+(function () {
+  var canvas = document.getElementById("stage");
+  var ctx = canvas.getContext("2d");
+  var countOut = document.getElementById("countOut");
+  var fpsOut = document.getElementById("fpsOut");
+  var gravSlider = document.getElementById("grav");
+  var restSlider = document.getElementById("rest");
+  var gravVal = document.getElementById("gravVal");
+  var restVal = document.getElementById("restVal");
+  var pauseBtn = document.getElementById("pauseBtn");
+
+  var world = null;
+  var seed = 1234567;
+  function rand() { // deterministic-ish spread for spawns
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    return seed / 2147483648;
+  }
+
+  function spawnBall() {
+    var r = 10 + rand() * 10;
+    var x = r + rand() * Math.max(1, (world.width - 2 * r));
+    var y = r + rand() * Math.max(1, (world.height / 2));
+    var vx = (rand() - 0.5) * 320;
+    var vy = (rand() - 0.5) * 120;
+    return world.addBall(x, y, vx, vy, r);
+  }
+
+  function resetWorld() {
+    world.balls.length = 0;
+    for (var i = 0; i < 12; i++) spawnBall();
+    countOut.textContent = world.balls.length;
+  }
+
+  function fitCanvas() {
+    var rect = canvas.getBoundingClientRect();
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!world) {
+      world = createWorld(rect.width, rect.height);
+      world.gravity = parseFloat(gravSlider.value);
+      world.restitution = parseFloat(restSlider.value);
+      resetWorld();
+    } else {
+      world.setSize(rect.width, rect.height);
+    }
+  }
+
+  function draw() {
+    var w = world.width, h = world.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#0A0D12";
+    ctx.fillRect(0, 0, w, h);
+    for (var i = 0; i < world.balls.length; i++) {
+      var b = world.balls[i];
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = (i === world.balls.length - 1) ? "#6D7CFF" : "#2A3340";
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = (i === world.balls.length - 1) ? "#6D7CFF" : "#8A94A8";
+      ctx.stroke();
+    }
+  }
+
+  var last = null, fpsEMA = 60;
+  function frame(ts) {
+    if (last === null) last = ts;
+    var dt = (ts - last) / 1000;
+    last = ts;
+    if (dt > 0) {
+      var inst = 1 / Math.max(dt, 1e-4);
+      fpsEMA = fpsEMA * 0.92 + inst * 0.08;
+    }
+    world.step(Math.min(dt, 0.033));
+    draw();
+    countOut.textContent = world.balls.length;
+    fpsOut.textContent = Math.round(fpsEMA);
+    requestAnimationFrame(frame);
+  }
+
+  gravSlider.addEventListener("input", function () {
+    world.gravity = parseFloat(gravSlider.value);
+    gravVal.textContent = world.gravity.toFixed(2) + "×";
+  });
+  restSlider.addEventListener("input", function () {
+    world.restitution = parseFloat(restSlider.value);
+    restVal.textContent = world.restitution.toFixed(2);
+  });
+  document.getElementById("addBtn").addEventListener("click", function () {
+    spawnBall();
+    countOut.textContent = world.balls.length;
+  });
+  pauseBtn.addEventListener("click", function () {
+    world.paused = !world.paused;
+    pauseBtn.textContent = world.paused ? "Play" : "Pause";
+  });
+  document.getElementById("resetBtn").addEventListener("click", resetWorld);
+  canvas.addEventListener("pointerdown", function (ev) {
+    var rect = canvas.getBoundingClientRect();
+    var r = 10 + rand() * 10;
+    world.addBall(ev.clientX - rect.left, ev.clientY - rect.top,
+      (rand() - 0.5) * 320, -80, r);
+    countOut.textContent = world.balls.length;
+  });
+
+  window.addEventListener("resize", fitCanvas);
+  fitCanvas();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
