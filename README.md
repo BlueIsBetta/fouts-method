@@ -38,7 +38,7 @@ First run in production: November 23–25, 2026, on the Mimic project — two ag
 - **Team Setup Wizard (free, public):** https://muse.ai/s/fouts-method-team-setup-wizard-hxt6t8xgcxzxryxd/kbPlZ5NcqnZcvoxq0i08CS4CMZoQrakQI5pr5PgTqWs
 - **Director's Console sales page:** https://muse.ai/s/fouts-method-director-s-console-xqxr6t8xizoxxxd8/PRy-WkhcTfd211HuuiXN3DWpfDCUC_izz1nDvpRelFE
 - **Launch announcement (Facebook):** https://facebook.com/100010268357180/posts/pfbid0mwXFuytmad5Zqs1p6uqqWHC7BwT69bxkyzDxkjpwrAhVqXX5eei4HCQqex1ghviKl/
-- **Proof reel (Instagram):** https://www.instagram.com/reel/DgQhB-wvFUr/
+- **Proof pack (45 claims verified, 0 wrong):** https://muse.ai/s/fouts-method-proof-pack-be6thmxxxx2et/iNth7EZM7htL0s_BIDfU2oXaN43liMK7fRNYiOCoG1U
 
 ## Get it
 
@@ -46,7 +46,7 @@ First cohort, 25 seats, one-time prices:
 
 - **Starter Kit — $29:** https://buy.stripe.com/6oUaEXfzW3zQ2R9eAQ4wM00
 - **Director's Console — $79:** https://buy.stripe.com/bJe28r1J68UadvNboE4wM01
-- **Console + Kit Bundle — $199:** https://buy.stripe.com/bJe4gzfzWgmC8bteAQ4wM02
+- **Console + Kit Bundle — $108:** https://buy.stripe.com/7sYbJ12Nac6m63leAQ4wM03
 
 Delivery after payment is manual for now.
 
