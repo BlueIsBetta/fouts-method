@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>Fouts Method — Team Setup Wizard</title>
+<meta name="description" content="The Fouts Method Team Setup Wizard — seat an AI dev team by what each seat can actually do. Director, Manager, Specialists. Drive is the only channel." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -63,7 +64,7 @@
   .step-btn[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
   .step-btn.done .n::after{content:" ✓";color:var(--teal)}
   .progress{height:5px;background:var(--surface2)}
-  .progress i{display:block;height:100%;background:var(--accent);width:20%;transition:width .35s ease}
+  .progress i{display:block;height:100%;background:var(--accent);width:0%;transition:width .35s ease}
   .panel{display:none;padding:26px 24px 28px}
   .panel.active{display:block}
   .panel h2{font-family:var(--serif);font-weight:600;font-size:1.7rem;margin:0 0 .4rem}
@@ -145,6 +146,24 @@
   .meter{height:8px;background:var(--surface2);margin-top:6px}
   .meter i{display:block;height:100%;background:var(--teal);width:0%;transition:width .3s}
 
+  .byline{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 4px}
+  .byline .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--serif);font-size:1.05rem;flex:0 0 auto}
+  .byline strong{font-size:1rem}
+  .byline span{color:var(--ink2);font-size:.92rem}
+  .offer{margin-top:36px;background:var(--surface);border:1px solid var(--line);padding:26px 24px}
+  .offer h2{font-family:var(--serif);font-weight:600;font-size:1.8rem;margin:.2rem 0 .4rem}
+  .offer .sub{color:var(--ink2);margin:0 0 18px;max-width:44rem}
+  .offer-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:820px){.offer-grid{grid-template-columns:1fr 1fr 1fr}}
+  .tier{border:1px solid var(--line);background:var(--bg);padding:18px}
+  .tier.featured{border:2px solid var(--ink)}
+  .tier .tname{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+  .tier .price{font-size:1.9rem;font-weight:800;line-height:1.1;margin:.35rem 0}
+  .tier .price small{font-size:.85rem;font-weight:600;color:var(--ink2)}
+  .tier p{color:var(--ink2);font-size:.92rem;margin:0 0 14px}
+  .tier .btn{display:inline-block;text-decoration:none;text-align:center;width:100%}
+  .sharebox{margin-top:18px;border:1px dashed var(--line);padding:16px;background:var(--bg)}
+  .sharebox p{margin:0 0 10px;color:var(--ink2);font-size:.94rem}
   footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--ink2);font-size:.9rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
   .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:22px;background:var(--ink);color:var(--bg);padding:12px 20px;font-weight:600;font-size:.92rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:92vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -155,8 +174,8 @@
 <div class="wrap">
 
   <header class="hero">
-    <div class="kicker">Fouts Method · Team Setup Wizard · For software development</div>
-    <h1>Direct the team.<br /><em>Carry nothing.</em></h1>
+    <div class="kicker">The Fouts Method · Team Setup Wizard · For software development</div>
+    <h1>Direct the team. <br /><em>Carry nothing.</em></h1>
     <p class="lede">Most “AI team” tools draw every bot as an equal. That’s a fiction, and it’s why the human ends up as the courier. This wizard seats a dev team <strong>by what each seat can actually do</strong> — then generates your working setup pack and runs one real dispatch through it, end to end, so you can watch the loop close before you trust it.</p>
 
     <div class="seats" aria-label="The three seats">
@@ -182,19 +201,19 @@
       </div>
     </div>
 
-    <div class="flowline"><span><b>Director</b> rules</span><span aria-hidden="true">→</span><span><b>Manager</b> operates</span><span aria-hidden="true">→</span><span><b>Specialists</b> answer</span><span aria-hidden="true">→</span><span><b>Manager</b> grades &amp; files</span><span aria-hidden="true">→</span><span><b>Director</b> sees only what needs a word</span></div>
+    <div class="flowline"><span>Director rules</span> <span aria-hidden="true">→</span> <span>Manager operates</span> <span aria-hidden="true">→</span> <span>Specialists answer</span> <span aria-hidden="true">→</span> <span>Manager grades &amp; files</span> <span aria-hidden="true">→</span> <span>Director sees only what needs a word</span></div>
 
-    <div class="drive-strip"><span class="tag">ONLY CHANNEL</span><span><strong>Google Drive is the connector — the app is not.</strong> Every handoff, queue, ruling, and fact lives as a file in shared Drive folders. Nothing communicates inside this page. If it isn’t in Drive, it didn’t happen.</span></div>
+    <div class="drive-strip"><span class="tag">ONLY CHANNEL </span> <span><strong>Google Drive is the connector — the app is not.</strong> Every handoff, queue, ruling, and fact lives as a file in shared Drive folders. Nothing communicates inside this page. If it isn’t in Drive, it didn’t happen.</span></div>
   </header>
 
   <div class="shell">
     <div class="panel-card">
       <div class="steps" role="tablist" aria-label="Wizard steps">
-        <button class="step-btn" role="tab" data-step="0" aria-selected="true"><span class="n">STEP 1</span>Seat the team</button>
-        <button class="step-btn" role="tab" data-step="1" aria-selected="false"><span class="n">STEP 2</span>Drive channel</button>
-        <button class="step-btn" role="tab" data-step="2" aria-selected="false"><span class="n">STEP 3</span>Method &amp; pipeline</button>
-        <button class="step-btn" role="tab" data-step="3" aria-selected="false"><span class="n">STEP 4</span>Setup pack</button>
-        <button class="step-btn" role="tab" data-step="4" aria-selected="false"><span class="n">STEP 5</span>Prove it</button>
+        <button class="step-btn" role="tab" data-step="0" aria-selected="true"><span class="n">STEP 1</span> Seat the team</button>
+        <button class="step-btn" role="tab" data-step="1" aria-selected="false"><span class="n">STEP 2</span> Drive channel</button>
+        <button class="step-btn" role="tab" data-step="2" aria-selected="false"><span class="n">STEP 3</span> Method &amp; pipeline</button>
+        <button class="step-btn" role="tab" data-step="3" aria-selected="false"><span class="n">STEP 4</span> Setup pack</button>
+        <button class="step-btn" role="tab" data-step="4" aria-selected="false"><span class="n">STEP 5</span> Prove it</button>
       </div>
       <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
@@ -206,7 +225,7 @@
         <div class="row2">
           <div>
             <label class="flabel" for="directorName">Director’s name</label>
-            <input type="text" id="directorName" value="Director" autocomplete="off" />
+            <input type="text" id="directorName" placeholder="Your name — you sit in this seat" autocomplete="off" />
           </div>
           <div>
             <label class="flabel" for="projectName">Project name</label>
@@ -218,21 +237,21 @@
 
         <div class="seatpick manager">
           <div class="rowline">
-            <div><h4>Muse — Manager</h4><p>Operates Grok, Gemini, and Drive from its own computer, in the Director’s accounts. Routes work, grades deliveries, files handoffs, keeps the schedule.</p></div>
+            <div><h4>Muse — Manager</h4> <p>Operates Grok, Gemini, and Drive from its own computer, in the Director’s accounts. Routes work, grades deliveries, files handoffs, keeps the schedule.</p></div>
             <span class="toggle" aria-pressed="true" style="pointer-events:none">SEATED · FIXED</span>
           </div>
         </div>
 
         <div class="seatpick">
           <div class="rowline">
-            <div><h4>Grok — Specialist</h4><p>Briefed in its chat window by the Manager. Answers into its Drive outbox; may set tasks and recurring tasks there.</p></div>
-            <button class="toggle spec-toggle" data-spec="Grok" aria-pressed="true">Grok <span class="dot">· ON</span></button>
+            <div><h4>Grok — Specialist</h4> <p>Briefed in its chat window by the Manager. Answers into its Drive outbox; may set tasks and recurring tasks there.</p></div>
+            <button class="toggle spec-toggle" data-spec="Grok" aria-pressed="true">Grok · ON</button>
           </div>
         </div>
         <div class="seatpick">
           <div class="rowline">
-            <div><h4>Gemini — Specialist</h4><p>Briefed in its chat window by the Manager. Answers into its Drive outbox; may set tasks and recurring tasks there.</p></div>
-            <button class="toggle spec-toggle" data-spec="Gemini" aria-pressed="true">Gemini <span class="dot">· ON</span></button>
+            <div><h4>Gemini — Specialist</h4> <p>Briefed in its chat window by the Manager. Answers into its Drive outbox; may set tasks and recurring tasks there.</p></div>
+            <button class="toggle spec-toggle" data-spec="Gemini" aria-pressed="true">Gemini · ON</button>
           </div>
         </div>
 
@@ -276,7 +295,7 @@
         <label class="flabel">Pipeline stages</label>
         <div class="stages" id="stages"></div>
 
-        <label class="flabel" style="margin-top:26px">The fourteen rules, as this team runs them</label>
+        <label class="flabel" style="margin-top:26px">The sixteen rules, as this team runs them</label>
         <ol class="rules" id="rulesList"></ol>
 
         <div class="navrow">
@@ -333,9 +352,9 @@
 
         <label class="flabel">3 · Manager’s grade — checked against the brief, on completion</label>
         <div id="gradeArea">
-          <div class="grade-row"><p>Answers the order as written — no scope quietly added or dropped</p><div class="seg"><button class="pass" data-g="0" aria-pressed="false">Pass</button><button class="fail" data-g="0" aria-pressed="false">Fail</button></div></div>
-          <div class="grade-row"><p>Claims are checkable — files, tests, or sources named; nothing invented</p><div class="seg"><button class="pass" data-g="1" aria-pressed="false">Pass</button><button class="fail" data-g="1" aria-pressed="false">Fail</button></div></div>
-          <div class="grade-row"><p>Fits the format and length the brief asked for</p><div class="seg"><button class="pass" data-g="2" aria-pressed="false">Pass</button><button class="fail" data-g="2" aria-pressed="false">Fail</button></div></div>
+          <div class="grade-row"><p>Answers the order as written — no scope quietly added or dropped</p> <div class="seg"><button class="pass" data-g="0" aria-pressed="false">Pass</button> <button class="fail" data-g="0" aria-pressed="false">Fail</button></div></div>
+          <div class="grade-row"><p>Claims are checkable — files, tests, or sources named; nothing invented</p> <div class="seg"><button class="pass" data-g="1" aria-pressed="false">Pass</button> <button class="fail" data-g="1" aria-pressed="false">Fail</button></div></div>
+          <div class="grade-row"><p>Fits the format and length the brief asked for</p> <div class="seg"><button class="pass" data-g="2" aria-pressed="false">Pass</button> <button class="fail" data-g="2" aria-pressed="false">Fail</button></div></div>
         </div>
         <div class="verdict" id="verdict" role="status"></div>
 
@@ -358,22 +377,54 @@
         <h3>Team at a glance</h3>
         <div class="mono">Updates as you build it</div>
         <dl>
-          <dt>Project</dt><dd id="sumProject">—</dd>
-          <dt>Director</dt><dd id="sumDirector">Director</dd>
-          <dt>Manager</dt><dd>Muse <span class="mono">(agent — operates the team)</span></dd>
-          <dt>Specialists seated</dt><dd id="sumSpecs">Grok · Gemini</dd>
-          <dt>Channel</dt><dd id="sumFolder" class="thin">—</dd>
-          <dt>Pipeline</dt><dd id="sumPipe" class="thin">—</dd>
-          <dt>Setup progress</dt><dd><div class="meter"><i id="sumMeter"></i></div><span class="mono" id="sumPct">0%</span></dd>
-          <dt>Proof loop</dt><dd id="sumProof">Not run yet</dd>
+          <dt>Project</dt> <dd id="sumProject">—</dd>
+          <dt>Director</dt> <dd id="sumDirector">You</dd>
+          <dt>Manager</dt> <dd>Muse (agent — operates the team)</dd>
+          <dt>Specialists seated</dt> <dd id="sumSpecs">Grok · Gemini</dd>
+          <dt>Channel</dt> <dd id="sumFolder" class="thin">—</dd>
+          <dt>Pipeline</dt> <dd id="sumPipe" class="thin">—</dd>
+          <dt>Setup progress</dt> <dd><div class="meter"><i id="sumMeter"></i></div> <span class="mono" id="sumPct">0% · Not started</span></dd>
+          <dt>Proof loop</dt> <dd id="sumProof">Not run yet</dd>
         </dl>
       </div>
     </aside>
   </div>
 
+  <section class="offer" aria-label="Get the Fouts Method">
+    <div class="kicker">The Fouts Method · Now selling</div>
+    <h2>Take the full method home</h2>
+    <p class="sub">This free wizard is a working taste of the method. The paid editions give you the complete system, run in production: the Director’s Console, the starter kit, all sixteen rules, templates, and the proof trail. First cohort · 25 seats. One-time. No subscription.</p>
+    <div class="offer-grid">
+      <div class="tier">
+        <div class="tname">Starter Kit</div>
+        <div class="price">$29 one-time</div>
+        <p>The method on paper: all sixteen rules, status-doc, brief &amp; handoff templates, and the day-one checklist.</p>
+        <a class="btn" href="https://buy.stripe.com/6oUaEXfzW3zQ2R9eAQ4wM00" target="_blank" rel="noopener">Buy now — checkout with Stripe</a>
+      </div>
+      <div class="tier featured">
+        <div class="tname">Director’s Console · Most popular</div>
+        <div class="price">$79 one-time</div>
+        <p>The full control surface: Director’s Deck, Dispatch Center, Operations, Drive Registry, and the Method — ready for your first project.</p>
+        <a class="btn primary" href="https://buy.stripe.com/bJe28r1J68UadvNboE4wM01" target="_blank" rel="noopener">Buy now — checkout with Stripe</a>
+      </div>
+      <div class="tier">
+        <div class="tname">Console + Kit Bundle</div>
+        <div class="price">$199 one-time</div>
+        <p>Everything together: the Console app plus the complete Starter Kit, templates, and setup pack — the whole Fouts Method.</p>
+        <a class="btn" href="https://buy.stripe.com/bJe4gzfzWgmC8bteAQ4wM02" target="_blank" rel="noopener">Buy now — checkout with Stripe</a>
+      </div>
+    </div>
+    <div class="sharebox">
+      <p><strong>Share the Fouts Method.</strong> Copy the announcement below and post it anywhere — it carries the story and all three buy links, so anyone who reads it can get the method.</p>
+      <button class="btn primary" id="copyShareBtn" type="button">Copy share announcement</button>
+      <button class="btn ghost" id="copyCreditBtn" type="button" style="margin-left:8px">Copy credit line</button>
+    </div>
+    <p class="hint" style="margin-top:12px">© The Fouts Method. Independent codification, run in production — the honest claim is the only claim we make.</p>
+  </section>
+
   <footer>
     <span><strong>The Fouts Method</strong> — one director, one managing agent, specialists seated honestly, one channel. The director carries nothing.</span>
-    <span class="mono" style="font-family:var(--mono);font-size:.8rem">Drive is the connector. This page is only the console.</span>
+    <span class="mono" style="font-family:var(--mono);font-size:.8rem">© The Fouts Method · Drive is the connector. This page is only the console.</span>
   </footer>
 </div>
 
@@ -389,24 +440,27 @@
     custom: [],
     stages: ["Spec","Build","Test gate","Review","Ship"],
     pack: null, packSel: 0,
-    brief: null, grades: [null,null,null], filed: false, loopRun: false
+    brief: null, grades: [null,null,null], filed: false, loopRun: false,
+    completed: [false,false,false,false,false]
   };
 
   var RULES = [
-    ["The Director rules; the Manager operates.","Rulings and approvals are the Director’s only levers — and the only work the Director touches."],
-    ["Drive is the only channel.","All communication between seats is files in the shared Drive folders. No side channels count."],
-    ["If it isn’t in Drive, it didn’t happen.","Work that exists only in a chat window is not delivered work."],
-    ["Rulings sit on top of the status document.","Every status doc opens with the Director’s standing rulings, stamped and dated."],
-    ["Facts are verified, never vibes.","The facts block holds only build/test state someone actually checked, with evidence."],
-    ["One change per build.","Each build carries a single change, so a failure has a single suspect."],
-    ["No pass without a test gate.","Work clears the gate on evidence — test output, screenshots, logs — not on confidence."],
-    ["Three strikes stops the line.","A defect that survives three fix attempts halts the run and goes to the Director, honestly."],
-    ["Conflicts are ruled, never merged.","When two versions disagree, both are shown and the Director’s word settles it. No quiet blending."],
-    ["Check on completion.","Nothing counts as done until the Manager has graded the delivery against the brief."],
-    ["Nothing out of reach.","Every artifact a run creates lands in Drive automatically — never stranded in an app or a chat."],
-    ["Seats match capabilities.","Agents act; chatbots answer. Nobody is assigned work their seat cannot actually do."],
-    ["The Manager operates the specialists.","Muse opens Grok and Gemini in the Director’s accounts, hands briefs, collects answers. The Director never relays."],
-    ["The Director carries nothing.","If the Director is found fetching, copying, or hand-carrying work, that is a design defect — file it and fix the surface."]
+    ["One director","One human holds rulings, approvals, priorities, and stop. No decision is ever made by committee of agents."],
+    ["Named roles, in writing","Every seat has a name, a role, and a written brief. An agent without a written role is a bystander."],
+    ["One channel","All work moves through a single shared space — here, Google Drive. Side channels don’t exist; if it isn’t in the channel, it didn’t happen."],
+    ["Dated documents","Every handoff, status, and ruling carries a date. Undated work is unverifiable work."],
+    ["Rulings and facts ride on top","The status document opens with two blocks: RULINGS (what the director has settled) and FACTS (what has been verified). Everything else follows them."],
+    ["Claims before builds","An agent claims a piece of work in the channel before building it. Two agents on the same piece is a defect, not enthusiasm."],
+    ["Conflicts: no merge, no negotiate","When records disagree, both versions stand side by side and the director’s word settles it. Agents never quietly merge or split a difference."],
+    ["Check on completion","Work is verified when it finishes, by a different check than the one that produced it. “Done” is a claim; grading is the proof."],
+    ["The golden probe","Before a build reaches the director, it passes a fixed, known-answer test. Only probe-passing work is ever handed over."],
+    ["One change per build","Each iteration changes one thing, so every result has exactly one possible cause."],
+    ["Defect stop-loss of three","Three failed attempts at the same defect stops the line. The approach is re-thought, not retried a fourth time."],
+    ["The rulings block","Open questions for the director are gathered in one block, answered in one pass. The director is never drip-fed decisions."],
+    ["Facts carry citations","A fact in the record names its evidence. An uncited fact is an opinion wearing a uniform."],
+    ["The director carries nothing","The director never relays a file, a message, or an answer between agents — not even to a chatbot. If the director is carrying it, the system is broken."],
+    ["No visual slop","Nothing produced under this method ships as generic filler. Every surface and deliverable gets an art direction before it is built — one original visual idea, motion with a purpose, a distinct character — and taste is graded at review like correctness, against the rendered thing itself. Merely correct is not done. The test: would a stranger stop for this?"],
+    ["The director watches on his own glass","Every seat is observable by the director through a channel the agents do not control — a second phone, a second account, a recording — and interactions are captured, on video where the work is on a screen, so rulings rest on what the director saw, never on what an agent says it did. Rule 14 stands on this: the director can carry nothing because he can see everything; take away his independent sight and the method degrades into trust."]
   ];
 
   /* ---------- toast ---------- */
@@ -419,19 +473,25 @@
   /* ---------- steps ---------- */
   var stepBtns = Array.prototype.slice.call(document.querySelectorAll(".step-btn"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  function refreshProgress(){
+    var pct = state.completed.filter(Boolean).length * 20;
+    stepBtns.forEach(function(b,i){ b.classList.toggle("done", !!state.completed[i]); });
+    $("progressBar").style.width = pct + "%";
+    $("sumMeter").style.width = pct + "%";
+    $("sumPct").textContent = pct === 0 ? "0% · Not started" : pct + "%";
+  }
   function goStep(n){
     state.step = Math.max(0, Math.min(4, n));
     panels.forEach(function(p,i){ p.classList.toggle("active", i===state.step); });
     stepBtns.forEach(function(b,i){
       b.setAttribute("aria-selected", i===state.step ? "true" : "false");
-      b.classList.toggle("done", i < state.step || (i===3 && state.pack) || (i===4 && state.filed));
     });
-    $("progressBar").style.width = ((state.step+1)*20) + "%";
+    refreshProgress();
     updateSummary();
     window.scrollTo({ top: document.querySelector(".shell").offsetTop - 12, behavior: "smooth" });
   }
   stepBtns.forEach(function(b){ b.addEventListener("click", function(){ goStep(parseInt(b.dataset.step,10)); }); });
-  document.querySelectorAll("[data-next]").forEach(function(b){ b.addEventListener("click", function(){ goStep(state.step+1); }); });
+  document.querySelectorAll("[data-next]").forEach(function(b){ b.addEventListener("click", function(){ state.completed[state.step] = true; goStep(state.step+1); }); });
   document.querySelectorAll("[data-back]").forEach(function(b){ b.addEventListener("click", function(){ goStep(state.step-1); }); });
 
   /* ---------- team ---------- */
@@ -445,7 +505,7 @@
       var name = btn.dataset.spec;
       state.specs[name] = !state.specs[name];
       btn.setAttribute("aria-pressed", state.specs[name] ? "true" : "false");
-      btn.innerHTML = name + ' <span class="dot">· ' + (state.specs[name] ? "ON" : "OFF") + '</span>';
+      btn.textContent = name + " · " + (state.specs[name] ? "ON" : "OFF");
       syncSpecSelect(); updateSummary();
     });
   });
@@ -457,7 +517,7 @@
       var label = document.createElement("span"); label.textContent = name + " — Specialist";
       var x = document.createElement("button"); x.type = "button"; x.textContent = "✕"; x.setAttribute("aria-label", "Remove " + name);
       x.addEventListener("click", function(){ state.custom.splice(i,1); renderChips(); syncSpecSelect(); updateSummary(); });
-      chip.appendChild(label); chip.appendChild(x); box.appendChild(chip);
+      chip.appendChild(label); chip.appendChild(document.createTextNode(" ")); chip.appendChild(x); box.appendChild(chip);
     });
   }
   $("addSpecBtn").addEventListener("click", function(){
@@ -507,8 +567,8 @@
     var sn = document.createElement("span"); sn.className = "sn"; sn.textContent = "S" + (i+1);
     var inp = document.createElement("input"); inp.type = "text"; inp.value = name; inp.setAttribute("aria-label", "Stage " + (i+1) + " name");
     inp.addEventListener("input", function(){ state.stages[i] = inp.value; updateSummary(); });
-    row.appendChild(sn); row.appendChild(inp);
-    if(/test/i.test(name)){ var g = document.createElement("span"); g.className = "gate"; g.textContent = "GATE · EVIDENCE REQUIRED"; row.appendChild(g); }
+    row.appendChild(sn); row.appendChild(document.createTextNode(" ")); row.appendChild(inp);
+    if(/test/i.test(name)){ var g = document.createElement("span"); g.className = "gate"; g.textContent = "GATE · EVIDENCE REQUIRED"; row.appendChild(document.createTextNode(" ")); row.appendChild(g); }
     stagesBox.appendChild(row);
   });
   var rulesOl = $("rulesList");
@@ -516,31 +576,21 @@
     var li = document.createElement("li");
     var rn = document.createElement("span"); rn.className = "rn"; rn.textContent = String(i+1).padStart(2,"0");
     var tx = document.createElement("span");
-    var b = document.createElement("b"); b.textContent = r[0] + " ";
-    tx.appendChild(b); tx.appendChild(document.createTextNode(r[1]));
-    li.appendChild(rn); li.appendChild(tx); rulesOl.appendChild(li);
+    tx.textContent = r[0] + " — " + r[1];
+    li.appendChild(rn); li.appendChild(document.createTextNode(" ")); li.appendChild(tx); rulesOl.appendChild(li);
   });
 
   /* ---------- summary ---------- */
   ["directorName","projectName","projectGoal"].forEach(function(id){ $(id).addEventListener("input", function(){ refreshTree(); updateSummary(); }); });
   function updateSummary(){
     $("sumProject").textContent = $("projectName").value.trim() || "—";
-    $("sumDirector").textContent = $("directorName").value.trim() || "Director";
+    $("sumDirector").textContent = $("directorName").value.trim() || "You";
     var sp = seatedSpecs();
     $("sumSpecs").textContent = sp.length ? sp.join(" · ") : "None seated";
     var link = $("driveLink").value.trim();
     $("sumFolder").textContent = folderName() + (link ? " (linked)" : " (not linked yet)");
     $("sumPipe").textContent = state.stages.filter(Boolean).join(" → ") || "—";
-    var pct = 0;
-    if($("projectName").value.trim()) pct += 20;
-    if(sp.length) pct += 20;
-    if(link) pct += 15; else pct += 8;
-    pct += 15;
-    if(state.pack) pct += 15;
-    if(state.filed) pct += 15;
-    pct = Math.min(100, pct);
-    $("sumMeter").style.width = pct + "%";
-    $("sumPct").textContent = pct + "%";
+    refreshProgress();
     $("sumProof").textContent = state.filed ? "Loop closed ✓ — delivery filed" : (state.loopRun ? "Brief issued — awaiting grade" : "Not run yet");
   }
   function syncSpecSelect(){
@@ -555,14 +605,15 @@
   /* ---------- setup pack ---------- */
   function today(){ var d = new Date(); return d.toISOString().slice(0,10); }
   function packFiles(){
-    var dir = $("directorName").value.trim() || "Director";
+    var dir = $("directorName").value.trim() || "The Director";
     var proj = $("projectName").value.trim() || "Untitled project";
     var goal = $("projectGoal").value.trim() || "(goal not stated yet)";
     var specs = seatedSpecs();
     var pipe = state.stages.filter(Boolean).join(" → ");
-    var rulesTxt = RULES.map(function(r,i){ return (i+1) + ". **" + r[0] + "** " + r[1]; }).join("\n");
+    var rulesTxt = RULES.map(function(r,i){ return (i+1) + ". **" + r[0] + "** — " + r[1]; }).join("\n");
     var setup = [
       "# TEAM SETUP — " + proj,
+      "The Fouts Method.",
       "Generated " + today() + " by the Fouts Method Team Setup Wizard.",
       "",
       "## Goal", goal, "",
@@ -576,10 +627,11 @@
       "If it isn’t in Drive, it didn’t happen.",
       "",
       "## Pipeline", pipe, "",
-      "## The fourteen rules", rulesTxt
+      "## The sixteen rules", rulesTxt
     ].join("\n");
     var status = [
-      "# STATUS — " + proj, "",
+      "# STATUS — " + proj,
+      "The Fouts Method", "",
       "## RULINGS (Director — " + dir + ")", "",
       "1. Drive is the only channel; the Director carries nothing.",
       "2. _(add rulings here as they are made — newest on top, dated)_", "",
@@ -589,7 +641,8 @@
       "- _(every fact here must name its evidence: a test run, a file, a link)_"
     ].join("\n");
     var brief = [
-      "# BRIEF — for a Specialist", "",
+      "# BRIEF — for a Specialist",
+      "The Fouts Method", "",
       "From: Muse (Manager) · Via: Drive inbox · Date: ____", "",
       "## The order (exactly as the Director issued it)", "", "_(paste the order verbatim — never paraphrase an order)_", "",
       "## What done looks like", "- Answers the order as written; no scope added or dropped", "- Every claim checkable: files, tests, or sources named", "- Format and length as specified below", "",
@@ -597,11 +650,12 @@
       "## Return to", "Your Drive outbox folder. The Manager collects, grades against this brief, and files the delivery."
     ].join("\n");
     var handoff = [
-      "# HANDOFF — YYYY-MM-DD — topic", "",
+      "# HANDOFF — YYYY-MM-DD — topic",
+      "The Fouts Method", "",
       "From: ____ · To: ____ · Via: Drive", "",
       "## What was delivered", "", "## Evidence (links to files, tests, output)", "", "## Grade", "Pass / Fail against the brief — and why, in one line each criterion.", "", "## Open items & who owns them", "", "## Next order, if any"
     ].join("\n");
-    var manifest = folderTree() + "\n\nChannel rule: if it isn’t in Drive, it didn’t happen.\nThe Director reads 00-STATUS.md. The Manager works Manager/. Specialists touch only their own folder.";
+    var manifest = "The Fouts Method\n\n" + folderTree() + "\n\nChannel rule: if it isn’t in Drive, it didn’t happen.\nThe Director reads 00-STATUS.md. The Manager works Manager/. Specialists touch only their own folder.\n© The Fouts Method.";
     return [
       { name: "TEAM-SETUP.md", body: setup },
       { name: "00-STATUS.md", body: status },
@@ -623,15 +677,16 @@
       var b = document.createElement("button"); b.type = "button"; b.className = "filetab"; b.textContent = f.name;
       b.setAttribute("aria-selected", i === state.packSel ? "true" : "false");
       b.addEventListener("click", function(){ state.packSel = i; renderPack(); });
-      tabs.appendChild(b);
+      tabs.appendChild(b); tabs.appendChild(document.createTextNode(" "));
     });
     $("fileView").textContent = state.pack[state.packSel].body;
   }
   $("genPackBtn").addEventListener("click", function(){
     state.pack = packFiles(); state.packSel = 0;
     $("packArea").style.display = "block";
-    renderPack(); updateSummary();
-    stepBtns[3].classList.add("done");
+    renderPack();
+    state.completed[3] = true;
+    refreshProgress(); updateSummary();
     toast("Setup pack generated — five working files, ready for Drive.");
   });
   $("dlFileBtn").addEventListener("click", function(){ if(state.pack) download(state.pack[state.packSel].name, state.pack[state.packSel].body); });
@@ -642,8 +697,8 @@
   });
   function setupSummaryText(){
     var sp = seatedSpecs();
-    return "FOUTS METHOD — TEAM SETUP\nProject: " + ($("projectName").value.trim() || "—") +
-      "\nDirector: " + ($("directorName").value.trim() || "Director") +
+    return "THE FOUTS METHOD — TEAM SETUP\nProject: " + ($("projectName").value.trim() || "—") +
+      "\nDirector: " + ($("directorName").value.trim() || "The Director") +
       "\nManager: Muse (agent — operates Grok, Gemini & Drive)" +
       "\nSpecialists: " + (sp.join(", ") || "none") +
       "\nChannel: Google Drive only — folder “" + folderName() + "”" +
@@ -687,13 +742,14 @@
     state.grades = [null,null,null]; renderGrades(); $("verdict").className = "verdict"; $("verdict").textContent = "";
     $("stamp").classList.remove("show"); $("fileBtn").disabled = true; $("dlProofBtn").disabled = true; $("copyProofBtn").disabled = true;
     logEl.innerHTML = "";
-    var dir = $("directorName").value.trim() || "Director";
+    var dir = $("directorName").value.trim() || "The Director";
     logLine('<span class="dim">' + stamp() + '</span> <span class="who">DIRECTOR (' + dir + ')</span> — order issued. Hands off from here.');
     logLine('<span class="dim">' + stamp() + '</span> <span class="who">MANAGER (Muse)</span> — order received verbatim. Opening workstation: <b>' + spec + '</b>.');
     logLine('<span class="dim">' + stamp() + '</span> <span class="who">MANAGER</span> — brief written to ' + spec + '’s Drive inbox. Answer will be collected from its outbox — the Director relays nothing.');
     logLine('<span class="dim">' + stamp() + '</span> <span class="ok">BRIEF READY</span> — download it below, or read it here. Paste the returned answer in step 2, then grade it.');
     state.brief = [
-      "# BRIEF — " + spec, "",
+      "# BRIEF — " + spec,
+      "The Fouts Method", "",
       "From: Muse (Manager) · For project: " + ($("projectName").value.trim() || "—") + " · Date: " + today(), "",
       "## The order (verbatim from the Director)", "", order, "",
       "## What done looks like",
@@ -740,10 +796,11 @@
     var spec = $("orderSpec").value;
     var passed = state.grades.every(Boolean);
     return [
-      "# PROOF REPORT — Fouts Method loop, run in the Team Setup Wizard",
+      "# PROOF REPORT — The Fouts Method, loop run in the Team Setup Wizard",
+      "The Fouts Method",
       "Date: " + today(), "",
       "Project: " + ($("projectName").value.trim() || "—"),
-      "Director: " + ($("directorName").value.trim() || "Director"),
+      "Director: " + ($("directorName").value.trim() || "The Director"),
       "Manager: Muse · Specialist: " + spec + " · Channel: Google Drive (folder “" + folderName() + "”)", "",
       "## The order", $("orderText").value.trim(), "",
       "## The brief", "Generated by the Manager from the order, verbatim, with done-criteria attached. (BRIEF file.)", "",
@@ -762,21 +819,30 @@
     logLine('<span class="dim">' + stamp() + '</span> <span class="who">MANAGER</span> — grade recorded: <b>' + (passed ? "PASS" : "FAIL") + '</b>. Delivery filed to handoffs/ as HANDOFF-' + today() + '-dispatch.md.');
     logLine('<span class="dim">' + stamp() + '</span> <span class="ok">LOOP CLOSED</span> — order → brief → answer → grade → filed. Director’s total effort: one order, zero carrying.');
     var st = $("stamp");
-    st.innerHTML = "<b>✓ LOOP CLOSED — " + today() + "</b><br />Order issued by the Director · Brief generated by the Manager · Answer graded on completion · Delivery filed.<br />Download the proof report and share it — it is the whole run, on one page.";
+    st.innerHTML = "<b>✓ LOOP CLOSED — " + today() + " · The Fouts Method</b> <br />Order issued by the Director · Brief generated by the Manager · Answer graded on completion · Delivery filed. <br />Download the proof report and share it — it is the whole run, on one page.";
     st.classList.add("show");
     $("dlProofBtn").disabled = false; $("copyProofBtn").disabled = false;
-    stepBtns[4].classList.add("done");
+    state.completed[4] = true;
+    refreshProgress();
     updateSummary();
     toast("Loop closed. Proof report is ready to download and share.");
   });
   $("dlProofBtn").addEventListener("click", function(){ download("PROOF-REPORT-" + today() + ".md", proofReport()); });
   $("copyProofBtn").addEventListener("click", function(){
-    copyText("FOUTS METHOD — PROOF OF LOOP\n" + ($("projectName").value.trim() || "Project") + ": one dispatch ran Director → Manager (Muse) → " + $("orderSpec").value + " → graded " + (state.grades.every(Boolean) ? "PASS" : "FAIL") + " → filed. The Director carried nothing. Channel: Google Drive only.", "Proof summary copied — share it anywhere.");
+    copyText("THE FOUTS METHOD — PROOF OF LOOP\n" + ($("projectName").value.trim() || "Project") + ": one dispatch ran Director → Manager (Muse) → " + $("orderSpec").value + " → graded " + (state.grades.every(Boolean) ? "PASS" : "FAIL") + " → filed. The Director carried nothing. Channel: Google Drive only.", "Proof summary copied — share it anywhere.");
+  });
+  var shareBtn = $("copyShareBtn");
+  if(shareBtn) shareBtn.addEventListener("click", function(){
+    copyText("The Fouts Method — genius in its simplicity.\n\nOne director. One managing agent (Muse) who operates Grok & Gemini in your accounts. Specialists seated honestly by what they can actually do. Google Drive as the only channel. The director carries nothing — only rulings & approvals.\n\nNow selling — first cohort, 25 seats:\nStarter Kit $29: https://buy.stripe.com/6oUaEXfzW3zQ2R9eAQ4wM00\nDirector's Console $79: https://buy.stripe.com/bJe28r1J68UadvNboE4wM01\nConsole + Kit Bundle $199: https://buy.stripe.com/bJe4gzfzWgmC8bteAQ4wM02\n\nTry the free Team Setup Wizard and run one dispatch yourself.", "Share announcement copied — paste it on Facebook, Instagram, or anywhere.");
+  });
+  var creditBtn = $("copyCreditBtn");
+  if(creditBtn) creditBtn.addEventListener("click", function(){
+    copyText("The Fouts Method. One director, one managing agent, specialists seated honestly, one channel. The director carries nothing.", "Credit line copied.");
   });
 
   /* ---------- init ---------- */
   refreshTree(); renderChips(); syncSpecSelect(); updateSummary();
-  $("progressBar").style.width = "20%";
+  refreshProgress();
 })();
 </script>
 </body>
