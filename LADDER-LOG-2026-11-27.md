@@ -64,8 +64,12 @@ Each independent PASS agrees with the Manager's grade. (Correction note: the fir
 
 **Standing order (~11:02 PM).** All development from here runs through the Director's Console under the Fouts Method, documented along the way, each run harder or better than the last.
 
+**Independent verdicts (~11:18 PM).** Everest tested both filed copies: Bouncing World v2 **PASS 5/5** (32 assertions; core byte-identical by SHA; numbers match v1 on every row) and the playable Shop **PASS** (58 assertions; engine byte-identical; full 30-day playthrough through the surface; clamp honored; verdict $5,300/+$4,800 matching the engine; seed-42 replay exact). **Rung 5 is complete — both grades, both seats.** The only open item on either build is the Director's look verdict on his phone; defect 12 closes on his word.
+
 ## Still in flight
 
-- Everest's independent tests of the playable Shop and Bouncing World v2, and his spot-check of the calculator polish diff; the Director's look verdicts on the Shop and Bouncing World v2 (defect 12 closes on his word); console task 13 (delivery confirmation); Gemini's test drafts (Tasks G2–G4) and AppSumo audit (G1) in his Drive inbox; the corrected exhibit's follow-up GitHub push.
+- The Director's look verdicts on the Shop and Bouncing World v2 (defect 12 closes on his word); console task 13 (delivery confirmation); Gemini's test drafts (Tasks G3–G4) and AppSumo audit (G1) in his Drive inbox; the corrected exhibit's and this log's follow-up GitHub push.
+
+**Calculator retired (Director, ~11:29 PM).** "Drop the calculator." Rung 1 is closed and out of the active program: no further rounds, and the pending independent spot-check of the polish diff is cancelled. The build, its tests, and this log's record of them stay in the archive as the proof the rung happened — dropping the work, not the record.
 
 *The ladder continues: rung 2 (calculator with a memory), rung 3 (task board), rung 5 (the shop — a 30-day business simulation), rung 6 (the team, simulated). Each rung harder than the last, each built with the tools the earlier rungs proved.*
