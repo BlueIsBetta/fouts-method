@@ -28,8 +28,10 @@ The elements of this method have prior art, and similar combinations were docume
 12. **Rulings land in one place and bind instantly.**
 13. **One facts block, one citation standard.**
 14. **The director carries nothing.**
+15. **No visual slop.** Every surface gets an art direction before it is built, and taste is graded at review like correctness — the test is whether a stranger would stop for it.
+16. **The director watches on his own glass.** Every seat is observable by the director through a channel the agents do not control, so rulings rest on what the director saw, not what an agent says it did.
 
-First run in production: November 23–25, 2026, on the Mimic project — two agents (Everest, lead; Jewel, parallel help) coordinating through one shared Google Drive folder. The method crossed platforms on November 27, 2026, when a third agent from another provider (xAI's Grok) joined the same team with no rule changes. The full text is in `THE-FOUTS-METHOD-with-amendments-2026-11-27.md`; the dated evidence is in `FOUTS-METHOD-PROOF.md`.
+First run in production: November 23–25, 2026, on the Mimic project — two agents (Everest, lead; Jewel, parallel help) coordinating through one shared Google Drive folder. The method crossed platforms on November 27, 2026, when a third agent from another provider (xAI's Grok) joined the same team with no rule changes. The full text is in `THE-FOUTS-METHOD-with-rules-15-16-2026-11-27.md` (all sixteen rules, including the two amendments adopted November 27, 2026); the dated evidence is in `FOUTS-METHOD-PROOF.md`.
 
 ## Proof
 
@@ -50,7 +52,11 @@ Delivery after payment is manual for now.
 
 ## What's in this repo
 
-- `THE-FOUTS-METHOD-with-amendments-2026-11-27.md` — the method, rules 1–14.
+- `THE-FOUTS-METHOD-with-rules-15-16-2026-11-27.md` — the method, all sixteen rules (including amendments 15–16, adopted November 27, 2026).
+- `THE-FOUTS-METHOD-with-rule-15-2026-11-27.md` — the method with rule 15.
+- `THE-FOUTS-METHOD-with-amendments-2026-11-27.md` — the method, rules 1–14 (superseded by the sixteen-rule copy).
+- `HANDOFF-2026-11-27-rule-15-no-visual-slop.md` — rule 15 adoption handoff.
+- `HANDOFF-2026-11-27-rule-16-directors-glass.md` — rule 16 adoption handoff.
 - `FOUTS-METHOD-PROOF.md` — the proof dossier, dated and sourced.
 - `SELL-PLAN.md` — the sell plan (draft; pricing and launch calls are the originator's).
 - `announcement-2026-11-27.txt` — the launch announcement as posted.
