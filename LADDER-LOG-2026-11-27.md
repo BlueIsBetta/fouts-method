@@ -52,8 +52,20 @@ Everest had begun building his own calculator when the original brief reached hi
 
 Each independent PASS agrees with the Manager's grade. (Correction note: the first push of this log listed the Bouncing World verdict as still in flight; it had in fact been filed minutes before the log was written. Everest flagged the stale line; this section replaces it.)
 
+## Later that night — publication, and the Grok correction
+
+**Published (Director's order, ~11:00 PM).** The sales page, wizard, and proof pack went live at their existing URLs carrying two more of the Director's rulings: the byline **"The Fouts Method by Billy Wayne Chesser Fouts"** ("sold under my name so I have legal right to sell this product") and the bundle repriced to **$108** — his arithmetic: the parts added, $29 + $79, stated as "$5 + $10 = $15." Stripe executed the same evening (new $108 price and link; the $199 link deactivated). Everest's publication retest passed across the board: Stripe amounts exact, byline present on all three pages, wizard dates local, proof pack re-verified at 50 claims — 45 verified, 5 unverifiable, **0 wrong**.
+
+**The Grok correction (Director, ~11:08 PM).** "Take out the Grok rule — he's a tool you and Everest use, not a worker." The design-first gate adopted after Bouncing World was removed the same night it was created: Grok's free-tier limit had cut in at 10:35 PM and his design specs never arrived, and the line had idled behind a tool. What the record shows instead: the Build Crew carried the design itself — the playable Shop (gold money accent, story-card ledger, verdict panel) on a byte-identical proven engine, and Bouncing World v2 (shaded spheres, pre-rendered stage, custom controls) on a byte-identical physics core. Grok's one delivery of the night, his calculator design review, was used the way a tool's output should be: four named token fixes, applied by the Crew as a polish round — diff-proven to exactly four CSS lines, script byte-identical, 13/13 checks green (CALCULATOR-V2-2026-11-27.html).
+
+**The console improved itself.** Task 12 rebuilt the console's Dispatch Center as the team chat window the Director ordered — dispatches as conversation under each seat's avatar — built to the tool's earlier graded spec and verified against the live board. Task 13 (delivery confirmation, born from the night's lost-window failure) is next.
+
+**The conversation became an exhibit.** At 11:04 PM the Director authorized the conversation itself as proof. The exhibit (CONVERSATION-AS-PROOF-2026-11-27.md) was pushed to GitHub (commit c32c21d), then checked by Everest, who flagged four items: two were corrected (a quote's gloss; a rule's status), one is a record-scope difference now sourced openly, and one — whose test mis-flagged the Shop engine — is carried in the exhibit as an open flag with the evidence on both sides. The checking is part of the exhibit.
+
+**Standing order (~11:02 PM).** All development from here runs through the Director's Console under the Fouts Method, documented along the way, each run harder or better than the last.
+
 ## Still in flight
 
-- Grok's v2 design spec for Bouncing World and his design spec for The Shop; Gemini's edge-case test drafts (Tasks G2–G4); the playable Shop build on Grok's design; the sales page, proof pack, and wizard publish on the Director's word, with Everest's retest to follow.
+- Everest's independent tests of the playable Shop and Bouncing World v2, and his spot-check of the calculator polish diff; the Director's look verdicts on the Shop and Bouncing World v2 (defect 12 closes on his word); console task 13 (delivery confirmation); Gemini's test drafts (Tasks G2–G4) and AppSumo audit (G1) in his Drive inbox; the corrected exhibit's follow-up GitHub push.
 
 *The ladder continues: rung 2 (calculator with a memory), rung 3 (task board), rung 5 (the shop — a 30-day business simulation), rung 6 (the team, simulated). Each rung harder than the last, each built with the tools the earlier rungs proved.*

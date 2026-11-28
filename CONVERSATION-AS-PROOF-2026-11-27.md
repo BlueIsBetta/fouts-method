@@ -20,7 +20,7 @@ Rule 15, "No visual slop," and Rule 16, "The director watches on his own glass,"
 
 At 7:08 PM he closed the Mimic project by order — "Ok guys we are finished with mimic I want to focus on the Fouts method and director console" — after reframing it in his own words: "AttaPoll was never the point." The point was the team and the method; Mimic stands as the case study.
 
-At ~8:00 PM the Manager misread a terse order ("Just take our data out of it" — he meant the buyer-copy model, not the live board) and deleted both console projects. The full record had been archived to Drive first; both boards were re-entered from the archive the same evening and verified against the pre-clear record. The lesson became a standing rule: a terse order that would destroy a working record gets one clarifying question *before* execution. The mistake is in the public record because the record is the proof — a method that only documents its wins proves nothing.
+At ~8:00 PM the Manager misread a terse order ("Just take our data out of it" — he meant the buyer-copy model, not the live board) and deleted both console projects. The full record had been archived to Drive first; both boards were re-entered from the archive the same evening and verified against the pre-clear record. The lesson became a standing operating rule of the Manager's (not one of the method's sixteen): a terse order that would destroy a working record gets one clarifying question *before* execution. The mistake is in the public record because the record is the proof — a method that only documents its wins proves nothing. (This episode sits on the Manager's side of the record: the archive taken before the deletion survives as CONSOLE-SNAPSHOT-2026-11-27.md in the team Drive. Everest holds no record of the deletion itself; he confirms the console working by 8:41 PM.)
 
 Later that evening he defined the method itself, in the words now carried at the front of the method document:
 
@@ -42,9 +42,20 @@ The Director ordered a documentation program: progressively harder applications,
 
 ## Nov 27, close — Sold under his name
 
-At 10:55 PM he settled the bundle in one line of arithmetic — "$5 + $10 = $15" — the bundle is the parts added: $29 + $79 = $108. At 10:56 PM he settled the byline: "Put my name on it — I want this document sold under my name so I have legal right to sell this product." Byline: **The Fouts Method by Billy Wayne Chesser Fouts.** He ordered "Publish," and the sales page, the wizard, and the proof pack went live that night under his name, at the corrected price, with Everest briefed to retest all of it.
+At 10:55 PM he settled the bundle with one line of schoolbook arithmetic — "$5 + $10 = $15" — his way of stating the principle: the bundle is the parts added, nothing more. For the actual products: $29 + $79 = $108. At 10:56 PM he settled the byline: "Put my name on it — I want this document sold under my name so I have legal right to sell this product." Byline: **The Fouts Method by Billy Wayne Chesser Fouts.** He ordered "Publish," and the sales page, the wizard, and the proof pack went live that night under his name, at the corrected price, with Everest briefed to retest all of it.
 
 At 11:02 PM he made it a standing order: "Use the tools, Director's Console for all dev from here on, and the Fouts Method and documentation along the way to get better and better and prove it works."
+
+## Checked by the independent seat
+
+Everest pushed this exhibit to GitHub (commit c32c21d) and then checked it against his own record, the way he checked the run log. His flags, and their dispositions:
+
+1. **The Shop mis-flag attribution.** He flags that his record attributes the test mis-flag to his own harness, not the Build Crew's. Disposition: the passage stands on the Build Crew's own report, which owns the mis-flag in its words ("my first test draft flagged day 30 of the $0-price run — that was the test's comparison being wrong; I restated the invariant precisely and re-verified"). Everest's filed verdict on the engine documents the same negative-cash edge as by-design behavior and records no mis-flag. If his harness struck the same trap before filing, then both test efforts hit it — which is the passage's point: the record corrects its own tests, on both sides of the account wall.
+2. **The bundle quote.** He flags "$5 + $10 = $15" as garbled against the $108 ruling. Disposition: the quote is verbatim from the Director's message in this conversation (Nov 27, 10:55 PM) — an example stating a principle, not the products' prices. The gloss beside it was clarified in this revision so no reader can mistake the two.
+3. **The deletion episode.** Not in his record. Disposition: sourced from the Manager's side, with the surviving archive named in the passage; his confirmation that the console was working by 8:41 PM stands alongside it.
+4. **The terse-order rule.** He notes it is not among the canonical sixteen rules. Disposition: correct, and the passage now says so — it is the Manager's standing operating rule, not a rule of the method.
+
+His two minor notes — that the 11:02 PM standing-order quote and the 11:04 PM authorization aren't in his filings — are accurate; both are timestamped from this conversation, which is the exhibit's source.
 
 ## What the conversation proves
 
