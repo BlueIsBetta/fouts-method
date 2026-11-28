@@ -44,8 +44,16 @@ Everest had begun building his own calculator when the original brief reached hi
 - **Independent verification works:** Everest's claim-by-claim audit of the public proof pack found 47 of 52 claims verified, 4 unverifiable, 1 wrong — the wrong and soft claims were fixed in the build before publication.
 - **All three Stripe checkouts verified live** ($29 / $79 / $199), each naming all sixteen rules; the GitHub README corrected to sixteen rules (commit 30a1b47) after the wizard file replacement (commit e2b95ef).
 
+## Independent verdicts (Everest, second account — all received Nov 27)
+
+- **Calculator: PASS, 7/7** (21 assertions, run both by simulated clicks and keyboard) — HANDOFF-2026-11-27-calculator-test-verdict.md.
+- **Bouncing World: PASS, 5/5** (32 assertions; gravity exactly 2× the speed at 2×, 0 containment violations including stress settings, pause exact) — HANDOFF-2026-11-27-bouncing-world-test-verdict.md.
+- **The Shop engine: PASS, 6/6** (32 assertions; five pricing plans reconciled to the cent — $5,300 / −$100 / $486 / $10,550 / $2,300; a 10,000-unit buy request with $500 cash clamps to exactly 125 units) — HANDOFF-2026-11-27-shop-engine-test-verdict.md.
+
+Each independent PASS agrees with the Manager's grade. (Correction note: the first push of this log listed the Bouncing World verdict as still in flight; it had in fact been filed minutes before the log was written. Everest flagged the stale line; this section replaces it.)
+
 ## Still in flight
 
-- Everest's independent test of Bouncing World; Grok's design review of the calculator and his v2 design spec for Bouncing World; Gemini's edge-case test drafts (Tasks G2, G3); the sales page, proof pack, and wizard publish on the Director's word, with Everest's retest to follow.
+- Grok's v2 design spec for Bouncing World and his design spec for The Shop; Gemini's edge-case test drafts (Tasks G2–G4); the playable Shop build on Grok's design; the sales page, proof pack, and wizard publish on the Director's word, with Everest's retest to follow.
 
 *The ladder continues: rung 2 (calculator with a memory), rung 3 (task board), rung 5 (the shop — a 30-day business simulation), rung 6 (the team, simulated). Each rung harder than the last, each built with the tools the earlier rungs proved.*
